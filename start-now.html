@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get started now | Double Eagle Financial</title>
+<meta name="description" content="Start Monthly Bookkeeping or Catch-up / Cleanup without a call. Share your business details and access safely. I never ask for passwords.">
+<meta name="theme-color" content="#10161C">
+<link rel="canonical" href="https://www.doubleeaglefinancial.com/start-now.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Get started now | Double Eagle Financial">
+<meta property="og:description" content="Start Monthly Bookkeeping or Catch-up / Cleanup without a call.">
+<meta property="og:site_name" content="Double Eagle Financial">
+<meta property="og:url" content="https://www.doubleeaglefinancial.com/start-now.html">
+<meta property="og:image" content="https://www.doubleeaglefinancial.com/assets/img/og-card.svg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+ <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+ <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+
+<script>try{if(localStorage.getItem("def-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<script src="/assets/js/config.js"></script>
+</head>
+<body class="inner" data-page="start-now">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap hbar"><a class="logo" href="/"><span class="logo-mark"><picture><source type="image/webp" srcset="/assets/img/logo-shield.webp"><img src="/assets/img/logo-shield.png" width="32" height="34" alt="" decoding="async"></picture></span>Double Eagle <span>Financial</span></a>
+<button class="burger" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav"><span></span><span></span><span></span></button>
+<button class="theme-tg" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="sun">☀</span><span class="moon">☾</span></button>
+<nav id="siteNav" aria-label="Main">
+<a href="/pricing.html">Pricing</a>
+<a href="/about.html">About</a>
+<a href="/testimonials.html">Testimonials</a>
+<a href="/faq.html">FAQ</a>
+<a href="/contact.html" aria-current="page">Contact</a>
+<a href="/book-a-call.html" class="nav-cta">Book a call</a>
+</nav></div></header>
+
+<main id="main">
+<section>
+<p class="eyebrow-lite">Get started now, no call needed</p>
+<h2>Start without a call</h2>
+<p>Six short steps. I collect what I need to do your books, you share access safely, and you agree to the terms. Nothing is charged on this site today. I confirm your price by email within one business day and send an invoice.</p>
+<p class="safe-note"><b>I never ask for your bank or QuickBooks passwords.</b> Access comes only through an accountant invite in QuickBooks Online, a view-only user at your bank, connected bank feeds, or statements you share. Please do not type any password or login into this form.</p>
+<p class="note">Would rather talk first? <a href="/book-a-call.html">Book a free call</a> instead.</p>
+</section>
+
+<section class="flow">
+<ol class="flow-steps" id="flowSteps" aria-label="Steps">
+<li data-step="1" aria-current="step">Offer</li><li data-step="2">Business info</li><li data-step="3">QuickBooks</li><li data-step="4">Bank access</li><li data-step="5">Terms</li><li data-step="6">Payment</li>
+</ol>
+
+<form id="startForm" novalidate>
+<div class="form-status" id="flowStatus" aria-live="polite"></div>
+
+<fieldset class="flow-step" data-step="1">
+<legend>Step 1 of 6: Choose your offer</legend>
+<div class="choice-grid">
+<label class="choice"><input type="radio" name="offer" value="Monthly Bookkeeping" required><span><b>Monthly Bookkeeping</b><br>From $300/month. Starter $300 (up to ~75 transactions), Standard $500 (~76 to 125), Plus $800 (~126 to 200). Custom quote above ~200. Books done by the 5th, or that month is free.</span></label>
+<label class="choice"><input type="radio" name="offer" value="Catch-up / Cleanup"><span><b>Catch-up / Cleanup</b><br>From $1,200, one time. Brings the months you are behind up to date, then rolls into Monthly Bookkeeping.</span></label>
+</div>
+<div class="field" id="behindField" hidden><label for="sn-behind">How many months behind are your books?</label><input type="number" id="sn-behind" name="months_behind" min="1" max="120" inputmode="numeric"><span class="field-error"></span></div>
+<div class="flow-nav"><span></span><button type="button" class="btn" data-next>Continue</button></div>
+</fieldset>
+
+<fieldset class="flow-step" data-step="2" hidden>
+<legend>Step 2 of 6: Business info</legend>
+<div class="field-row">
+<div class="field"><label for="sn-legal">Legal business name</label><input type="text" id="sn-legal" name="legal_business_name" autocomplete="organization" required><span class="field-error"></span></div>
+<div class="field"><label for="sn-entity">Entity type</label><select id="sn-entity" name="entity_type" required><option value="">Select one</option><option>Sole proprietor</option><option>Single-member LLC</option><option>Multi-member LLC</option><option>S corporation</option><option>C corporation</option><option>Partnership</option><option>Nonprofit</option><option>Not sure</option></select><span class="field-error"></span></div>
+</div>
+<div class="field-row">
+<div class="field"><label for="sn-ein">EIN <span class="hint">Optional. You can send it later.</span></label><input type="text" id="sn-ein" name="ein" inputmode="numeric" placeholder="XX-XXXXXXX" pattern="\d{2}-?\d{7}" autocomplete="off"><span class="field-error"></span></div>
+<div class="field"><label for="sn-industry">Industry</label><select id="sn-industry" name="industry" required><option value="">Select one</option><option>Construction and trades</option><option>General contractor</option><option>Real estate</option><option>Restaurant and food</option><option>Retail</option><option>Professional services</option><option>Health and wellness</option><option>Trucking and logistics</option><option>Lawn and landscaping</option><option>Something else</option></select><span class="field-error"></span></div>
+</div>
+<div class="field-row">
+<div class="field"><label for="sn-owner">Owner name</label><input type="text" id="sn-owner" name="name" autocomplete="name" required><span class="field-error"></span></div>
+<div class="field"><label for="sn-email">Email</label><input type="email" id="sn-email" name="email" autocomplete="email" required><span class="field-error"></span></div>
+</div>
+<div class="field-row">
+<div class="field"><label for="sn-phone">Phone <span class="hint">Optional</span></label><input type="tel" id="sn-phone" name="phone" autocomplete="tel"><span class="field-error"></span></div>
+<div class="field"><label for="sn-accounts">Number of bank and card accounts</label><input type="number" id="sn-accounts" name="bank_card_accounts" min="1" max="100" inputmode="numeric" required><span class="field-error"></span></div>
+</div>
+<div class="field"><label for="sn-tx">About how many transactions a month?</label><select id="sn-tx" name="monthly_transactions" required><option value="">Select a range</option><option value="Up to 75">Up to 75</option><option value="76 to 125">76 to 125</option><option value="126 to 200">126 to 200</option><option value="More than 200">More than 200</option><option value="Not sure">Not sure</option></select><span class="field-error"></span></div>
+<p class="tier-note" id="tierNote" aria-live="polite"></p>
+
+<div class="flow-nav"><button type="button" class="btn sec" data-back>Back</button><button type="button" class="btn" data-next>Continue</button></div>
+</fieldset>
+
+<fieldset class="flow-step" data-step="3" hidden>
+<legend>Step 3 of 6: QuickBooks Online access</legend>
+<p>Invite me as your accountant in QuickBooks Online. An accountant invite lets me work in your books. It does not give me your password.</p>
+<ol class="howto">
+<li>Sign in to QuickBooks Online yourself, at qbo.intuit.com.</li>
+<li>Select the gear icon, then <b>Manage users</b>.</li>
+<li>Open the <b>Accounting firms</b> tab.</li>
+<li>Select <b>Invite</b> (or <b>Invite your accountant</b>).</li>
+<li>Enter <b>hello@doubleeaglefinancial.com</b> and send the invite.</li>
+</ol>
+<div class="field"><label for="sn-qbo">Do you use QuickBooks Online?</label><select id="sn-qbo" name="quickbooks_online" required><option value="">Select one</option><option value="Yes, I use QuickBooks Online">Yes, I use QuickBooks Online</option><option value="No, please set up QuickBooks Online for me">No, please set QuickBooks Online up for me</option><option value="I use other software or spreadsheets">I use other software or spreadsheets</option></select><span class="field-error"></span></div>
+<label class="consent" id="qboInvitedWrap"><input type="checkbox" name="qbo_invite_sent" value="Yes"><span>I sent the accountant invite to hello@doubleeaglefinancial.com.</span></label>
+<p class="note" id="qboSetupNote" hidden>No problem. I will set up QuickBooks Online with you, or talk through moving your records over, after I confirm your price. The QuickBooks Online subscription is billed by Intuit and stays in your name.</p>
+<div class="flow-nav"><button type="button" class="btn sec" data-back>Back</button><button type="button" class="btn" data-next>Continue</button></div>
+</fieldset>
+
+<fieldset class="flow-step" data-step="4" hidden>
+<legend>Step 4 of 6: Read-only bank access</legend>
+<p>I need to see your bank and card activity. Pick whichever way is easiest. <b>Never send me your bank password.</b></p>
+<div class="access-grid">
+<div class="info"><b>Option A: Connect bank feeds in QuickBooks Online</b><br>In QuickBooks Online, go to <b>Transactions</b>, then <b>Bank transactions</b>, and connect each bank and card account. You sign in to your bank inside QuickBooks, on your own screen. I only see the transactions that come through.</div>
+<div class="info"><b>Option B: Add me as a view-only user at your bank</b><br>Many banks let the owner add a second user with view-only access. The bank sends that user their own login, so you never share yours. If your bank offers this, email me and I will send the details it needs.</div>
+<div class="info"><b>Option C: Share your last 3 months of statements</b><br>Download the PDF statements for each account. After you send this form, I will reply with a private, secure way to share them. Please do not attach statements to a regular email.</div>
+</div>
+<fieldset class="field"><legend class="lbl" style="padding:0 6px">How will you share bank activity? <span class="hint">Check all that apply</span></legend>
+<label class="consent"><input type="checkbox" name="bank_access" value="Bank feeds connected in QuickBooks Online"><span>I will connect bank feeds in QuickBooks Online</span></label>
+<label class="consent"><input type="checkbox" name="bank_access" value="View-only user at my bank"><span>I will add you as a view-only user at my bank</span></label>
+<label class="consent"><input type="checkbox" name="bank_access" value="Statements via secure link from you"><span>I will share my last 3 months of statements through the secure link you send</span></label>
+<span class="field-error" id="bankErr"></span></fieldset>
+<p class="note"><b>Statement upload:</b> secure file upload is not connected to this form yet, so there is no upload box here. Nothing you send goes into a public folder.</p>
+<div class="flow-nav"><button type="button" class="btn sec" data-back>Back</button><button type="button" class="btn" data-next>Continue</button></div>
+</fieldset>
+
+<fieldset class="flow-step" data-step="5" hidden>
+<legend>Step 5 of 6: Review and agree to the terms</legend>
+<div id="reviewBox" class="review"></div>
+<p>Please read the <a href="/terms.html" target="_blank" rel="noopener">terms of service</a> and the <a href="/privacy.html" target="_blank" rel="noopener">privacy policy</a>. Your engagement letter confirms the final price and scope.</p>
+<label class="consent"><input type="checkbox" name="agree_terms" value="Yes" required><span>I agree to the terms of service and privacy policy.</span></label>
+<label class="consent"><input type="checkbox" name="no_passwords_ack" value="Yes" required><span>I understand Double Eagle Financial never asks for my bank or QuickBooks passwords.</span></label>
+<div class="honeypot" aria-hidden="true"><label for="sn-hp">Company website</label><input type="text" id="sn-hp" name="company_website" tabindex="-1" autocomplete="off"></div>
+<div class="flow-nav"><button type="button" class="btn sec" data-back>Back</button><button type="submit" class="btn" id="snSubmit">Send and continue to payment</button></div>
+</fieldset>
+
+<fieldset class="flow-step" data-step="6" hidden>
+<legend>Step 6 of 6: Payment</legend>
+<div class="placeholder-pay" role="note"><b>PLACEHOLDER: online payment is not connected yet.</b><br>Nothing has been charged. I received your details and will confirm your price by email within one business day, then send an invoice you can pay by ACH / bank transfer (no fee) or card (3% processing fee).</div>
+<div id="paySummary" class="review"></div>
+<p class="note">Questions? Email <a href="mailto:hello@doubleeaglefinancial.com">hello@doubleeaglefinancial.com</a> or call <a href="tel:+16625062041">(662) 506-2041</a>.</p>
+<p><a class="btn btn-outline" href="/">Back to the homepage</a></p>
+</fieldset>
+</form>
+</section>
+</main>
+
+<footer><div class="foot-mark"><picture><source type="image/webp" srcset="/assets/img/logo-eagle-heart.webp"><img src="/assets/img/logo-eagle-heart.png" width="82" height="72" alt="" decoding="async"></picture></div>
+© 2026 Double Eagle Financial LLC · Olive Branch, MS · <a href="tel:+16625062041">(662) 506-2041</a> · <a href="/testimonials.html">Testimonials</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a><br>Bookkeeping services, fully remote. Not a CPA firm.</footer>
+<script src="/ui.js"></script>
+<script src="/v3.js"></script>
+<script src="/assets/js/main.js" defer></script>
+<script src="/start-now.js" defer></script>
+
+</body>
+</html>

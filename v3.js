@@ -19,7 +19,7 @@ if($('cTx'))calc();
 if($('cAdd'))$('cAdd').addEventListener('click',function(){pick($('cPlan').dataset.code);});
 // sticky CTA
 var cta=$('stickyCta'),closed=false;try{closed=sessionStorage.getItem('def-cta')==='x'}catch(e){}
-if(cta){cta.hidden=false;var hero=d.querySelector('.hero');function upd(){var hb=hero?hero.getBoundingClientRect().bottom:0,c=$('cart').getBoundingClientRect(),inCart=c.top<innerHeight&&c.bottom>0,b=$('bill');var inBill=b&&b.style.display==='block'&&b.getBoundingClientRect().top<innerHeight&&b.getBoundingClientRect().bottom>0;
+if(cta){cta.hidden=false;var hero=d.querySelector('.hero');function upd(){var hb=hero?hero.getBoundingClientRect().bottom:0,c=$('cart')?$('cart').getBoundingClientRect():null,inCart=!!c&&c.top<innerHeight&&c.bottom>0,b=$('bill');var inBill=b&&b.style.display==='block'&&b.getBoundingClientRect().top<innerHeight&&b.getBoundingClientRect().bottom>0;
   cta.classList.toggle('show',!closed&&hb<0&&!inCart&&!inBill);}
  addEventListener('scroll',upd,{passive:true});upd();$('ctaClose').addEventListener('click',function(){closed=true;try{sessionStorage.setItem('def-cta','x')}catch(e){}upd();});}
 // theme

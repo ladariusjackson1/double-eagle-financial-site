@@ -18,6 +18,21 @@ window.DE_CONFIG = {
      Leave empty to keep visitors on the on-site qualification form. */
   bookingUrl: "https://calendly.com/double-eagle-financial/profit-leak-audit-call",
 
+  /* Stripe Payment Links (they start with https://buy.stripe.com/).
+     In Stripe, set each link to send people to
+     https://www.doubleeaglefinancial.com/welcome.html after they pay.
+     Leave one empty and that plan falls back to "I'll email you a payment link". */
+  payments: {
+    standard: "https://buy.stripe.com/eVq4gscX6gsZg7t5551RC02",   // $500 a month
+    plus: "https://buy.stripe.com/28E28kaOY3Gd6wT7dd1RC03",       // $800 a month
+    cleanup: "https://buy.stripe.com/dRmcMY9KUgsZ08vapp1RC04"     // $1,200 one time, counts toward the catch-up total
+  },
+
+  /* Private upload link for statements (a Dropbox "file request" link works:
+     clients upload without an account and can't see anyone else's files).
+     Leave empty and the page says the link is coming by email. */
+  uploadUrl: "https://www.dropbox.com/request/6dse89pfjd3khtnae39y",
+
   /* Business contact details — used in structured data and mailto links. */
   email: "hello@doubleeaglefinancial.com",
   phone: "(662) 506-2041",

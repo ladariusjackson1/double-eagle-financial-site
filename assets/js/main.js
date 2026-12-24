@@ -19,6 +19,20 @@
 
   track("page_view", { page_title: document.title });
 
+  /* ---------- Where did they come from? ----------
+     A link like doubleeaglefinancial.com/?utm_source=youtube&utm_campaign=video-3 is remembered for the visit,
+     then sent with the start form and the Calendly booking. */
+  try {
+    var qs = new URLSearchParams(location.search), src = qs.get("utm_source"), cmp = qs.get("utm_campaign");
+    if (src) sessionStorage.setItem("de_source", JSON.stringify({ s: src.slice(0, 60), c: (cmp || "").slice(0, 60) }));
+    var from = JSON.parse(sessionStorage.getItem("de_source") || "null");
+    if (from) document.querySelectorAll(".calendly-inline-widget, [data-booking-link]").forEach(function (el) {
+      var attr = el.dataset.url ? "data-url" : "href", u = new URL(el.getAttribute(attr));
+      u.searchParams.set("utm_source", from.s); if (from.c) u.searchParams.set("utm_campaign", from.c);
+      el.setAttribute(attr, u.href);
+    });
+  } catch (err) { /* storage blocked: skip */ }
+
   /* ---------- Mobile navigation ---------- */
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.getElementById("primary-nav");

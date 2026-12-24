@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=cal1">
+<link rel="stylesheet" href="/style.css?v=cal2">
 <script src="/assets/js/config.js"></script>
 </head>
 <body class="inner two" data-page="book-a-call">
@@ -35,7 +35,7 @@
 <section>
 <h2>Book a free 20-minute call</h2>
 <p>Pick a time below. Tell me how your books look now, and I'll tell you what it takes to fix them and what it costs. No pressure, and you don't need to prepare anything.</p>
-<div class="cal-box" id="calBox"><p class="cal-wait" id="calWait" role="status">Loading open times...</p></div>
+<div class="cal-box" id="calBox"><div class="cal-wait" id="calWait" role="status"><p id="calMsg">Loading open times...</p><a class="btn" id="calGo" href="https://calendly.com/double-eagle-financial/profit-leak-audit-call" hidden>Pick a time</a></div></div>
 <script>
 /* Starts the calendar straight away instead of waiting for Calendly's helper script. */
 (function () {
@@ -46,13 +46,16 @@
     var q = new URLSearchParams(location.search), from = q.get('utm_source') ? { s: q.get('utm_source'), c: q.get('utm_campaign') } : JSON.parse(sessionStorage.getItem('de_source') || 'null');
     if (from) { u.searchParams.set('utm_source', from.s.slice(0, 60)); if (from.c) u.searchParams.set('utm_campaign', from.c.slice(0, 60)); }
   } catch (e) { /* storage blocked */ }
+  var go = document.getElementById('calGo'), direct = new URL(u);
+  direct.searchParams.delete('embed_domain'); direct.searchParams.delete('embed_type'); go.href = direct.href;
+  /* The built-in calendar can hang in some browsers. Opening Calendly directly works, so offer that after 3 seconds. */
+  var slow = setTimeout(function () { document.getElementById('calMsg').textContent = 'The calendar is slow today. Open it here instead.'; go.hidden = false; }, 3000);
   window.addEventListener('message', function (e) {
     if (e.origin !== 'https://calendly.com' || !e.data) return;
-    if (e.data.event === 'calendly.event_type_viewed') wait.hidden = true;
+    if (e.data.event === 'calendly.event_type_viewed') { clearTimeout(slow); wait.hidden = true; }
     var h = e.data.event === 'calendly.page_height' && parseInt(e.data.payload && e.data.payload.height, 10);
     if (h > 400 && h < 2500) f.style.height = h + 'px';
   });
-  f.addEventListener('load', function () { setTimeout(function () { wait.hidden = true; }, 6000); });
   f.title = 'Pick a time for your call'; f.src = u.href; box.appendChild(f);
 })();
 </script>

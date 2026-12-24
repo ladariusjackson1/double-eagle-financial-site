@@ -422,3 +422,4 @@ html{scroll-padding-top:90px}
 /* round 6 */
 @media(max-width:400px){.kinds .choice{padding:12px 10px;gap:8px}.two-up .plan h3{font-size:23px}}
 .flow-nav a{min-height:44px;display:inline-flex;align-items:center}
+#list button{min-height:48px;border-radius:12px;padding:12px 20px;font-size:16px}

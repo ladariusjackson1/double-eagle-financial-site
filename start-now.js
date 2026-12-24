@@ -7,8 +7,11 @@
   var steps = Array.prototype.slice.call(form.querySelectorAll('.flow-step'));
   var nav = Array.prototype.slice.call(document.querySelectorAll('#flowSteps li'));
   var status = document.getElementById('flowStatus');
-  var current = 1, MIN = 1200;
-  var PLANS = { 'Up to 125': ['standard', 500], '126 to 200': ['plus', 800] };
+  var current = 1;
+  /* Pricing (approved Dec 24, 2026): a rate per transaction, never under $500 a month or $1,200 for a catch-up.
+     Work tracked by job or property costs more. LINKS are the exact amounts Stripe can take now; anything else gets an emailed invoice. */
+  var MIN_MONTH = 500, MIN_CATCHUP = 1200, RATE = { agent: 3, other: 3, contractor: 4, rental: 4 }, MAX_COUNT = 600;
+  var LINKS = { month: { 500: 'standard', 800: 'plus' }, start: { 1200: 'cleanup' } };
 
   function $(id) { return document.getElementById(id); }
   function money(n) { return '$' + n.toLocaleString('en-US'); }
@@ -30,24 +33,23 @@
     if (k === 'other') n += num('sn-paid');
     return k ? n : NaN;
   }
-  function size() {
-    if (!kind()) return '';
-    if (known) return $('sn-tx').value;
-    var n = estimate();
-    return isNaN(n) ? '' : n <= 125 ? 'Up to 125' : n <= 200 ? '126 to 200' : 'More than 200';
+  /* Transactions a month: what they typed, or my estimate rounded to the nearest 10. */
+  function count() {
+    if (!kind()) return NaN;
+    if (known) { var v = Number($('sn-tx').value); return v >= 1 && v % 1 === 0 ? v : NaN; }
+    var n = estimate(); return isNaN(n) ? NaN : Math.max(10, Math.round(n / 10) * 10);
   }
-  function about() { return Math.max(10, Math.round(estimate() / 10) * 10); }
 
-  /* What this person would pay. `link` is the payment key, or '' when I have to quote it by hand. */
+  /* What this person would pay. `link` is the Stripe link for exactly that amount, or '' when I email an invoice. */
   function quote() {
-    var tx = size(), plan = PLANS[tx], months = parseInt($('sn-behind').value, 10);
-    if (!offer() || !tx || (isCleanup() && !(months > 0))) return null;
-    if (!plan) return { link: '', head: 'I’ll confirm your price by email', text: 'I’ll take a quick look and send one flat price within one business day. You pay nothing until you say yes.' };
-    if (!isCleanup()) return { link: plan[0], due: plan[1], head: money(plan[1]) + ' a month', text: 'Billed a month ahead. Cancel with 30 days’ notice.' };
-    var low = Math.max(MIN, plan[1] * months), high = Math.max(MIN, plan[1] * months * 1.5);
-    return { link: 'cleanup', due: MIN, low: low, high: high,
-      head: low === high ? money(low) : money(low) + ' to ' + money(high),
-      text: 'The higher end is for books that need untangling. You pay ' + money(MIN) + ' to start and the rest when the work is nearly done. I send your flat price in writing before I begin. If you don’t want to go ahead at that price, you get the ' + money(MIN) + ' back.' };
+    var n = count(), months = parseInt($('sn-behind').value, 10);
+    if (!offer() || isNaN(n) || (isCleanup() && !(months >= 1 && months <= 120))) return null;
+    if (n > MAX_COUNT) return { head: 'I’ll confirm your price by email', text: 'I’ll take a quick look and send one flat price within one business day. You pay nothing until you say yes.' };
+    var month = Math.max(MIN_MONTH, n * RATE[kind()]);
+    if (!isCleanup()) return { due: month, link: LINKS.month[month] || '', head: money(month) + ' a month', text: 'Billed a month ahead. Cancel with 30 days’ notice.' };
+    var total = Math.max(MIN_CATCHUP, month * months), start = Math.max(MIN_CATCHUP, Math.ceil(total / 2));
+    return { due: start, link: LINKS.start[start] || '', head: money(total),
+      text: (start === total ? 'You pay it before I start.' : 'You pay ' + money(start) + ' to start and ' + money(total - start) + ' when the work is nearly done.') + ' I send your flat price in writing before I begin. If you don’t want to go ahead at that price, you get your money back.' };
   }
   function payLink(q) {
     var u = q && q.link && (CFG.payments || {})[q.link] || '';
@@ -61,7 +63,7 @@
     $('behindField').hidden = !k || !isCleanup();
     var q = quote(), box = $('priceBox');
     box.hidden = !q;
-    box.innerHTML = q ? '<b class="big">' + q.head + '</b><p>' + (known ? '' : 'Based on about ' + about() + ' transactions a month. If your statements show a different size, I’ll tell you before anything changes. ') + q.text + '</p>' : '';
+    box.innerHTML = q ? '<b class="big">' + q.head + '</b><p>' + (q.due ? 'Based on ' + (known ? '' : 'about ') + count() + ' transactions a month and the kind of work you do. If your statements show something different, I’ll tell you before anything changes. ' : '') + q.text + '</p>' : '';
   }
 
   function setError(field, msg) {
@@ -84,7 +86,7 @@
       if (f.type === 'checkbox') { if (f.required && !f.checked) { msg = 'x'; problem = problem || 'Please agree to the terms to continue.'; } }
       else if (f.required && !v) msg = 'Please fill this in.';
       else if (f.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) msg = 'Enter a valid email address.';
-      else if (f.type === 'number' && !(+v >= 1 && +v <= 120)) msg = 'Enter a number from 1 to 120.';
+      else if (f.type === 'number' && !(+v >= 1 && +v <= +f.max && +v % 1 === 0)) msg = 'Enter a whole number from 1 to ' + (+f.max).toLocaleString('en-US') + '.';
       setError(f, msg);
       if (msg && !first) first = f;
     });
@@ -116,9 +118,9 @@
     form.querySelectorAll('.flow-step[data-step="1"] select').forEach(function (f) {
       for (var p = f.parentNode; p && p !== form; p = p.parentNode) if (p.hidden && !p.matches('.flow-step')) { delete d[f.name]; break; }
     });
-    d.monthly_transactions = known ? size() : 'About ' + about() + ' (estimated from their answers)';
+    d.monthly_transactions = known ? String(count()) : 'About ' + count() + ' (estimated from their answers)';
     d.price_shown = q.head;
-    d.payment = payLink(q) ? 'Sent to Stripe for ' + money(q.due) + '. Check Stripe to see if they paid.' : 'NOT PAID. Email them a price or payment link.';
+    d.payment = payLink(q) ? 'Sent to Stripe for ' + money(q.due) + '. Check Stripe to see if they paid.' : q.due ? 'NOT PAID. Email them an invoice for ' + money(q.due) + '.' : 'NOT PAID. Email them a price.';
     d.reference = id;
     try { var from = JSON.parse(sessionStorage.getItem('de_source') || 'null'); if (from) d.came_from = from.s + (from.c ? ' / ' + from.c : ''); } catch (e) { /* storage blocked */ }
     d.form_name = 'start-now';
@@ -131,14 +133,14 @@
     var q = quote(), link = payLink(q), box = $('doneBox');
     if (!link) {
       $('doneTitle').textContent = 'Got it. You’re almost set.';
-      box.innerHTML = '<p>I’ll email you within one business day with ' + (q.link ? 'a secure payment link' : 'your flat price') + '. Nothing has been charged. You can get your files ready now.</p><a class="btn pay-btn" href="/welcome.html">See what to send</a>';
+      box.innerHTML = '<p>I’ll email you within one business day with ' + (q.due ? 'a secure invoice for ' + money(q.due) : 'your flat price') + '. Nothing has been charged. You can get your files ready now.</p><a class="btn pay-btn" href="/welcome.html">See what to send</a>';
       return;
     }
     var u = new URL(link);
     u.searchParams.set('prefilled_email', $('sn-email').value.trim());
     u.searchParams.set('client_reference_id', id);
     $('doneTitle').textContent = 'Pay securely';
-    box.innerHTML = '<div class="price-box"><b class="big">' + money(q.due) + (isCleanup() ? ' today' : ' a month') + '</b><p>' + (isCleanup() ? 'Counts toward your total. The rest is due when the work is nearly done.' : q.text) + '</p></div>'
+    box.innerHTML = '<div class="price-box"><b class="big">' + money(q.due) + (isCleanup() ? ' today' : ' a month') + '</b><p>' + (isCleanup() ? 'Counts toward your total.' : q.text) + '</p></div>'
       + '<a class="btn pay-btn">Pay ' + money(q.due) + '</a><p class="note">You’ll pay on Stripe’s secure page, then come right back here to send your files.</p>';
     box.querySelector('.pay-btn').href = u.href;
   }

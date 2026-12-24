@@ -60,7 +60,7 @@
 <button type="button" class="link-btn" data-known>I already know how many transactions I have</button>
 </div>
 <div id="known" hidden>
-<div class="field"><label for="sn-tx">About how many transactions a month? <span class="hint">Count deposits, card swipes, checks and transfers</span></label><select id="sn-tx" name="monthly_transactions" required><option value="">Select one</option><option value="Up to 125">Up to 125</option><option value="126 to 200">126 to 200</option><option value="More than 200">More than 200</option></select><span class="field-error"></span></div>
+<div class="field"><label for="sn-tx">About how many transactions a month? <span class="hint">Your average over the last 3 months. Count deposits, card swipes, checks and transfers</span></label><input type="number" id="sn-tx" name="monthly_transactions" min="1" max="5000" inputmode="numeric" required><span class="field-error"></span></div>
 <button type="button" class="link-btn" data-known>Help me figure it out</button>
 </div>
 <div class="field" id="behindField" hidden><label for="sn-behind">How many months behind are you? <span class="hint">A guess is fine</span></label><input type="number" id="sn-behind" name="months_behind" min="1" max="120" inputmode="numeric" required><span class="field-error"></span></div>
@@ -100,6 +100,6 @@
 <script src="/ui.js"></script>
 <script src="/v3.js"></script>
 <script src="/assets/js/main.js" defer></script>
-<script src="/start-now.js?v=finder1" defer></script>
+<script src="/start-now.js?v=rate1" defer></script>
 </body>
 </html>

@@ -440,3 +440,7 @@ html{scroll-padding-top:90px}
 .sheet h2,.open main .sheet h2,.open .sheet h2{border:0;padding:0}.sheet td,[data-theme=dark] .sheet td{border-bottom:0;border-top-color:#E3E5E0;color:#0D1B2A;background:none;padding-left:0;padding-right:0}[data-theme=dark] .sheet tr:last-child td{border-top-color:#0D1B2A}
 .hero-in>*{min-width:0}@media(max-width:380px){.two .hero h1{font-size:33px}.two .hero h1 em{white-space:normal}}
 @media(max-width:759px){.text-me{opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .2s,transform .2s,visibility .2s}.text-me.show{opacity:1;visibility:visible;transform:none}}
+/* Guides */
+.guide h2{font-size:21px;margin:30px 0 8px}.guide p,.guide li{line-height:1.65}.guide p{max-width:65ch}.guide ul{padding-left:22px;margin:8px 0}.guide .by{color:var(--mut);margin-top:-4px}.guide .sum{width:100%;max-width:420px;border-collapse:collapse;margin:10px 0 18px}.guide .sum td{padding:9px 0;border-bottom:1px solid var(--line,#d9dcd4)}.guide .sum td+td{text-align:right;font-variant-numeric:tabular-nums}.guide .sum tr:last-child td{font-weight:700}.guide .cta-row{margin-top:28px}
+.guide .cta-row{align-items:center}
+@media(max-width:350px){.inner header.site .logo img{height:36px}.inner header.site .hbar{gap:8px}}

@@ -132,7 +132,7 @@
   function finish(id) {
     var q = quote(), link = payLink(q), box = $('doneBox');
     if (!link) {
-      $('doneTitle').textContent = 'Got it. You’re almost set.';
+      $('doneTitle').textContent = 'Thank you. You are almost finished.';
       box.innerHTML = '<p>I’ll email you within one business day with ' + (q.due ? 'a secure invoice for ' + money(q.due) : 'your flat price') + '. Nothing has been charged. You can get your files ready now.</p><a class="btn pay-btn" href="/welcome.html">See what to send</a>';
       return;
     }

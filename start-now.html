@@ -20,29 +20,29 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-eagle.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=dark1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=pro1">
 <script src="/theme.js"></script>
 <script src="/assets/js/config.js"></script>
 </head>
 <body class="inner two" data-page="start-now">
 <a class="skip" href="#main">Skip to content</a>
-<header class="site"><div class="wrap hbar"><a class="logo" href="/"><img src="/assets/img/logo-eagle-horizontal.svg" alt="Double Eagle Financial" width="192" height="49"></a>
+<header class="site"><div class="wrap hbar"><a class="logo" href="/"><img src="/assets/img/logo-eagle-horizontal.svg?v=2" alt="Double Eagle Financial" width="192" height="49"></a>
 <nav class="solo-nav" aria-label="Main"><a href="/book-a-call.html">Book a call instead</a></nav></div></header>
 <main id="main">
 <section class="flow">
-<h2>Start now, no call needed</h2>
+<h2>Get your price</h2>
 <ol class="flow-steps" id="flowSteps" aria-label="Steps"><li data-step="1" aria-current="step">Your price</li><li data-step="2">Your details</li><li data-step="3">Payment and files</li></ol>
 <form id="startForm" novalidate>
 <div class="form-status" id="flowStatus" aria-live="polite"></div>
 
 <fieldset class="flow-step" data-step="1">
-<legend>What do you need?</legend>
+<legend>Which service do you need?</legend>
 <div class="choice-grid">
-<label class="choice"><input type="radio" name="offer" value="Catch-up / Cleanup"><span><b>I'm behind</b><br>Bring my books up to date</span></label>
-<label class="choice"><input type="radio" name="offer" value="Monthly Bookkeeping"><span><b>I'm caught up</b><br>Do my books every month</span></label>
+<label class="choice"><input type="radio" name="offer" value="Catch-up / Cleanup"><span><b>Catch-up bookkeeping</b><br>My books are behind</span></label>
+<label class="choice"><input type="radio" name="offer" value="Monthly Bookkeeping"><span><b>Monthly bookkeeping</b><br>My books are current</span></label>
 </div>
-<p class="lbl" id="kindLbl">What do you do?</p>
+<p class="lbl" id="kindLbl">What is your line of work?</p>
 <div class="choice-grid kinds" role="group" aria-labelledby="kindLbl">
 <label class="choice"><input type="radio" name="industry" value="Real estate agent or broker" data-kind="agent"><span><b>Real estate agent</b></span></label>
 <label class="choice"><input type="radio" name="industry" value="Contractor or trades" data-kind="contractor"><span><b>Contractor</b></span></label>
@@ -62,11 +62,11 @@
 </div>
 <div id="known" hidden>
 <div class="field"><label for="sn-tx">About how many transactions a month? <span class="hint">Your average over the last 3 months. Count deposits, card swipes, checks and transfers</span></label><input type="number" id="sn-tx" name="monthly_transactions" min="1" max="5000" inputmode="numeric" required><span class="field-error"></span></div>
-<button type="button" class="link-btn" data-known>Help me figure it out</button>
+<button type="button" class="link-btn" data-known>Help me estimate</button>
 </div>
-<div class="field" id="behindField" hidden><label for="sn-behind">How many months behind are you? <span class="hint">A guess is fine</span></label><input type="number" id="sn-behind" name="months_behind" min="1" max="120" inputmode="numeric" required><span class="field-error"></span></div>
+<div class="field" id="behindField" hidden><label for="sn-behind">How many months behind are you? <span class="hint">An estimate is fine</span></label><input type="number" id="sn-behind" name="months_behind" min="1" max="120" inputmode="numeric" required><span class="field-error"></span></div>
 <div id="priceBox" class="price-box" aria-live="polite" hidden></div>
-<div class="flow-nav"><a href="/book-a-call.html">I'd rather talk first</a><button type="button" class="btn" data-next>Continue</button></div>
+<div class="flow-nav"><a href="/book-a-call.html">Speak with me first</a><button type="button" class="btn" data-next>Continue</button></div>
 </fieldset>
 
 <fieldset class="flow-step" data-step="2" hidden>
@@ -97,10 +97,10 @@
 </section>
 </main>
 <footer><div class="foot-mark"><img src="/assets/img/logo-eagle-mark.svg" width="84" height="68" alt=""></div>
-© 2026 Double Eagle Financial LLC · <a href="tel:+16625062041">(662) 506-2041</a> · <a href="mailto:hello@doubleeaglefinancial.com">hello@doubleeaglefinancial.com</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a><br>Bookkeeping services, fully remote. Not a CPA firm.</footer>
+© 2026 Double Eagle Financial LLC · <a href="tel:+16625062041">(662) 506-2041</a> · <a href="mailto:hello@doubleeaglefinancial.com">hello@doubleeaglefinancial.com</a> · <a href="/file-safety.html">File safety</a> · <a href="/year-end-checklist.html">Free checklist</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a><br>Bookkeeping services, fully remote. Not a CPA firm.</footer>
 <script src="/ui.js"></script>
 <script src="/v3.js"></script>
 <script src="/assets/js/main.js" defer></script>
-<script src="/start-now.js?v=rate1" defer></script>
+<script src="/start-now.js?v=rate2" defer></script>
 </body>
 </html>

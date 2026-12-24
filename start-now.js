@@ -78,7 +78,7 @@
   function validate(n) {
     var first = null, problem = '';
     say('');
-    if (n === 1 && !offer()) problem = 'Pick whether you are behind or caught up.';
+    if (n === 1 && !offer()) problem = 'Choose a service to continue.';
     else if (n === 1 && !kind()) problem = 'Pick what you do.';
     steps[n - 1].querySelectorAll('input, select').forEach(function (f) {
       if (f.closest('[hidden]') || f.type === 'radio' || f.name === 'company_website') return;

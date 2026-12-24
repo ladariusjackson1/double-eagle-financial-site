@@ -19,12 +19,23 @@
 
   track("page_view", { page_title: document.title });
 
+  /* ---------- Visitor counts: Cloudflare, no cookies, live site only ---------- */
+  var token = window.DE_CONFIG && window.DE_CONFIG.cloudflareToken;
+  if (token && /(^|\.)doubleeaglefinancial\.com$/.test(location.hostname)) {
+    var beacon = document.createElement("script");
+    beacon.defer = true; beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    beacon.setAttribute("data-cf-beacon", JSON.stringify({ token: token, spa: true }));
+    document.head.appendChild(beacon);
+  }
+
   /* ---------- Where did they come from? ----------
      A link like doubleeaglefinancial.com/?utm_source=youtube&utm_campaign=video-3 is remembered for the visit,
      then sent with the start form and the Calendly booking. */
   try {
     var qs = new URLSearchParams(location.search), src = qs.get("utm_source"), cmp = qs.get("utm_campaign");
     if (src) sessionStorage.setItem("de_source", JSON.stringify({ s: src.slice(0, 60), c: (cmp || "").slice(0, 60) }));
+    /* No campaign link? Remember which page they landed on, so a booking or start form shows it. */
+    if (!src && !sessionStorage.getItem("de_source")) sessionStorage.setItem("de_source", JSON.stringify({ s: "website", c: (location.pathname.replace(/\W+|html$/g, " ").trim().replace(/ /g, "-") || "home").slice(0, 60) }));
     var from = JSON.parse(sessionStorage.getItem("de_source") || "null");
     if (from) document.querySelectorAll(".calendly-inline-widget, [data-booking-link]").forEach(function (el) {
       var attr = el.dataset.url ? "data-url" : "href", u = new URL(el.getAttribute(attr));
@@ -81,6 +92,13 @@
       if (name === "book-call") track("book_a_call_click", { cta_location: el.dataset.ctaLocation || "body" });
     });
   });
+
+  /* ---------- Text button: appears once they scroll, so it never covers the top ---------- */
+  var textMe = document.querySelector(".text-me");
+  if (textMe) {
+    var showText = function () { textMe.classList.toggle("show", window.scrollY > 500); };
+    window.addEventListener("scroll", showText, { passive: true }); showText();
+  }
 
   /* ---------- Sticky mobile CTA ---------- */
   var sticky = document.querySelector(".sticky-cta");

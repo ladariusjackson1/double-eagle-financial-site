@@ -38,6 +38,9 @@ window.DE_CONFIG = {
   phone: "(662) 506-2041",
 
   /* Optional analytics. Leave empty to run without any tracking scripts. */
+  /* Cloudflare Web Analytics: free, no cookies. Paste the token from the
+     snippet Cloudflare shows (it is public). Empty means no counting. */
+  cloudflareToken: "",
   ga4MeasurementId: "",
   gtmContainerId: ""
 };

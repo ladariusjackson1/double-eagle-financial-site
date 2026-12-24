@@ -24,9 +24,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=pro8">
+<link rel="stylesheet" href="/style.css?v=pro10">
 <script src="/theme.js"></script>
-<script src="/assets/js/config.js"></script>
+<script src="/assets/js/config.js?v=2"></script>
 </head>
 <body class="inner two" data-page="book-a-call">
 <a class="skip" href="#main">Skip to content</a>
@@ -53,6 +53,7 @@
   var slow = setTimeout(function () { document.getElementById('calMsg').textContent = 'The calendar is slow today. Open it here instead.'; go.hidden = false; }, 3000);
   window.addEventListener('message', function (e) {
     if (e.origin !== 'https://calendly.com' || !e.data) return;
+    if (e.data.event === 'calendly.event_scheduled') { if (window.deTrack) window.deTrack('call_booked'); history.pushState(null, '', '/booked.html'); }
     if (e.data.event === 'calendly.event_type_viewed') { clearTimeout(slow); wait.hidden = true; }
     var h = e.data.event === 'calendly.page_height' && parseInt(e.data.payload && e.data.payload.height, 10);
     if (h > 400 && h < 2500) f.style.height = h + 'px';
@@ -64,13 +65,14 @@
 </section>
 <section><h2>Rather skip the call?</h2><p>See your price and start online. No call needed.</p><p><a class="btn" href="/start-now.html" data-cta="start-now" data-cta-location="booking">See my price</a></p></section>
 </main>
-<footer><div class="foot"><div class="foot-brand"><img src="/assets/img/logo-eagle-mark.svg" width="84" height="68" alt=""><p>Bookkeeping for real estate agents and contractors. Fully remote.</p></div>
+<a class="text-me" href="sms:+16625062041?&body=Hi%20LaDarius%2C%20I%20have%20a%20question%20about%20bookkeeping." data-cta="text-me" data-cta-location="floating"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5A1.5 1.500 0 0 1 5.500 5h13A1.500 1.500 0 0 1 20 6.500v9a1.500 1.500 0 0 1-1.500 1.500H11l-4.500 3.500V17h-1A1.500 1.500 0 0 1 4 15.500z"/></svg>Text me</a>
+<footer><div class="foot"><div class="foot-brand"><img src="/assets/img/logo-eagle-mark.svg" width="84" height="68" alt=""><p>Bookkeeping for <a class="in" href="/realtors.html">real estate agents</a> and <a class="in" href="/contractors.html">contractors</a>. Fully remote.</p></div>
 <div class="foot-col"><b>Get started</b><a href="/start-now.html">See my price</a><a href="/book-a-call.html">Book a free call</a><a href="/year-end-checklist.html">Free year-end checklist</a></div>
 <div class="foot-col"><b>Trust</b><a href="/file-safety.html">File safety</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div>
-<div class="foot-contact"><b>Contact</b><a href="tel:+16625062041">(662) 506-2041</a><a href="mailto:hello@doubleeaglefinancial.com">hello@doubleeaglefinancial.com</a></div></div>
+<div class="foot-contact"><b>Contact</b><a href="tel:+16625062041">(662) 506-2041</a><a href="sms:+16625062041?&body=Hi%20LaDarius%2C%20I%20have%20a%20question%20about%20bookkeeping." data-cta="text-me" data-cta-location="footer">Text me</a><a href="mailto:hello@doubleeaglefinancial.com">hello@doubleeaglefinancial.com</a></div></div>
 <p class="foot-end">© 2026 Double Eagle Financial LLC. Not a CPA firm.</p></footer>
 <script src="/ui.js"></script>
 <script src="/v3.js"></script>
-<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/main.js?v=3" defer></script>
 </body>
 </html>

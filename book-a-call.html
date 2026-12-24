@@ -18,10 +18,13 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-eagle-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-eagle-192.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-eagle.png">
+<link rel="preconnect" href="https://calendly.com">
+<link rel="preconnect" href="https://assets.calendly.com">
+<link rel="preconnect" href="https://assets.calendly.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=finder1">
+<link rel="stylesheet" href="/style.css?v=cal1">
 <script src="/assets/js/config.js"></script>
 </head>
 <body class="inner two" data-page="book-a-call">
@@ -32,7 +35,27 @@
 <section>
 <h2>Book a free 20-minute call</h2>
 <p>Pick a time below. Tell me how your books look now, and I'll tell you what it takes to fix them and what it costs. No pressure, and you don't need to prepare anything.</p>
-<div class="calendly-inline-widget" data-url="https://calendly.com/double-eagle-financial/profit-leak-audit-call" style="min-width:300px;height:720px"></div>
+<div class="cal-box" id="calBox"><p class="cal-wait" id="calWait" role="status">Loading open times...</p></div>
+<script>
+/* Starts the calendar straight away instead of waiting for Calendly's helper script. */
+(function () {
+  var box = document.getElementById('calBox'), wait = document.getElementById('calWait'), f = document.createElement('iframe');
+  var u = new URL((window.DE_CONFIG || {}).bookingUrl || 'https://calendly.com/double-eagle-financial/profit-leak-audit-call');
+  u.searchParams.set('embed_domain', location.host); u.searchParams.set('embed_type', 'Inline');
+  try {
+    var q = new URLSearchParams(location.search), from = q.get('utm_source') ? { s: q.get('utm_source'), c: q.get('utm_campaign') } : JSON.parse(sessionStorage.getItem('de_source') || 'null');
+    if (from) { u.searchParams.set('utm_source', from.s.slice(0, 60)); if (from.c) u.searchParams.set('utm_campaign', from.c.slice(0, 60)); }
+  } catch (e) { /* storage blocked */ }
+  window.addEventListener('message', function (e) {
+    if (e.origin !== 'https://calendly.com' || !e.data) return;
+    if (e.data.event === 'calendly.event_type_viewed') wait.hidden = true;
+    var h = e.data.event === 'calendly.page_height' && parseInt(e.data.payload && e.data.payload.height, 10);
+    if (h > 400 && h < 2500) f.style.height = h + 'px';
+  });
+  f.addEventListener('load', function () { setTimeout(function () { wait.hidden = true; }, 6000); });
+  f.title = 'Pick a time for your call'; f.src = u.href; box.appendChild(f);
+})();
+</script>
 <p class="note">Calendar not loading? <a href="https://calendly.com/double-eagle-financial/profit-leak-audit-call" data-booking-link target="_blank" rel="noopener">Open it in a new tab</a>, or call <a href="tel:+16625062041">(662) 506-2041</a>.</p>
 </section>
 <section><h2>Rather skip the call?</h2><p>See your price and start online. No call needed.</p><p><a class="btn" href="/start-now.html" data-cta="start-now" data-cta-location="booking">See my price</a></p></section>
@@ -42,6 +65,5 @@
 <script src="/ui.js"></script>
 <script src="/v3.js"></script>
 <script src="/assets/js/main.js" defer></script>
-<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
 </body>
 </html>

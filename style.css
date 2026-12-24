@@ -347,3 +347,6 @@ header.site #siteNav a:not(.nav-cta){color:#0D1B2A}
 @media(max-width:480px){header.site .logo img{height:42px}}
 .foot-mark img{width:84px}
 header.site .solo-nav a{color:#0D1B2A}
+.kinds{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.kinds .choice{padding:14px 12px;align-items:center}.kinds .choice input{margin:0}
+.link-btn{background:none;border:0;padding:8px 0;margin:0 0 12px;color:var(--red);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media(max-width:620px){.kinds{grid-template-columns:1fr 1fr}}

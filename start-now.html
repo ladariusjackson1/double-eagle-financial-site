@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=eagle1">
+<link rel="stylesheet" href="/style.css?v=finder1">
 <script src="/assets/js/config.js"></script>
 </head>
 <body class="inner two" data-page="start-now">
@@ -41,10 +41,29 @@
 <label class="choice"><input type="radio" name="offer" value="Catch-up / Cleanup"><span><b>I'm behind</b><br>Bring my books up to date</span></label>
 <label class="choice"><input type="radio" name="offer" value="Monthly Bookkeeping"><span><b>I'm caught up</b><br>Do my books every month</span></label>
 </div>
-<div class="field-row">
-<div class="field"><label for="sn-tx">About how many transactions a month? <span class="hint">Count deposits, card swipes, checks and transfers</span></label><select id="sn-tx" name="monthly_transactions" required><option value="">Select one</option><option value="Up to 125">Up to 125</option><option value="126 to 200">126 to 200</option><option value="More than 200">More than 200</option><option value="Not sure">Not sure</option></select><span class="field-error"></span></div>
-<div class="field" id="behindField" hidden><label for="sn-behind">How many months behind are you? <span class="hint">A guess is fine</span></label><input type="number" id="sn-behind" name="months_behind" min="1" max="120" inputmode="numeric" required><span class="field-error"></span></div>
+<p class="lbl" id="kindLbl">What do you do?</p>
+<div class="choice-grid kinds" role="group" aria-labelledby="kindLbl">
+<label class="choice"><input type="radio" name="industry" value="Real estate agent or broker" data-kind="agent"><span><b>Real estate agent</b></span></label>
+<label class="choice"><input type="radio" name="industry" value="Contractor or trades" data-kind="contractor"><span><b>Contractor</b></span></label>
+<label class="choice"><input type="radio" name="industry" value="Property manager or investor" data-kind="rental"><span><b>Rental owner</b></span></label>
+<label class="choice"><input type="radio" name="industry" value="Something else" data-kind="other"><span><b>Something else</b></span></label>
 </div>
+<div id="guess" hidden>
+<div class="field-row">
+<div class="field" data-for="agent" hidden><label for="sn-deals">How many deals do you close a month?</label><select id="sn-deals" name="deals_closed_a_month" required><option value="">Select one</option><option data-n="1">0 or 1</option><option data-n="3">2 or 3</option><option data-n="6">4 to 6</option><option data-n="10">7 to 10</option><option data-n="16">More than 10</option></select><span class="field-error"></span></div>
+<div class="field" data-for="contractor other" hidden><label for="sn-paid">How many customer payments do you get a month?</label><select id="sn-paid" name="customer_payments_a_month" required><option value="">Select one</option><option data-n="5">Up to 5</option><option data-n="15">6 to 15</option><option data-n="30">16 to 30</option><option data-n="50">More than 30</option></select><span class="field-error"></span></div>
+<div class="field" data-for="contractor" hidden><label for="sn-crew">How many workers or subs do you pay?</label><select id="sn-crew" name="workers_or_subs_paid" required><option value="">Select one</option><option data-n="0">None</option><option data-n="3">1 to 3</option><option data-n="8">4 to 8</option><option data-n="14">More than 8</option></select><span class="field-error"></span></div>
+<div class="field" data-for="rental" hidden><label for="sn-units">How many rental units do you have?</label><select id="sn-units" name="rental_units" required><option value="">Select one</option><option data-n="5">1 to 5</option><option data-n="15">6 to 15</option><option data-n="30">16 to 30</option><option data-n="60">More than 30</option></select><span class="field-error"></span></div>
+<div class="field"><label for="sn-buys">How often do you buy things for the business?</label><select id="sn-buys" name="business_purchases" required><option value="">Select one</option><option data-n="4">A few times a week</option><option data-n="10">Once or twice a day</option><option data-n="25">3 to 5 times a day</option><option data-n="45">More than 5 times a day</option></select><span class="field-error"></span></div>
+<div class="field"><label for="sn-accts">How many bank accounts and cards does the business use?</label><select id="sn-accts" name="accounts_and_cards" required><option value="">Select one</option><option data-n="2">1 or 2</option><option data-n="4">3 or 4</option><option data-n="7">5 or more</option></select><span class="field-error"></span></div>
+</div>
+<button type="button" class="link-btn" data-known>I already know how many transactions I have</button>
+</div>
+<div id="known" hidden>
+<div class="field"><label for="sn-tx">About how many transactions a month? <span class="hint">Count deposits, card swipes, checks and transfers</span></label><select id="sn-tx" name="monthly_transactions" required><option value="">Select one</option><option value="Up to 125">Up to 125</option><option value="126 to 200">126 to 200</option><option value="More than 200">More than 200</option></select><span class="field-error"></span></div>
+<button type="button" class="link-btn" data-known>Help me figure it out</button>
+</div>
+<div class="field" id="behindField" hidden><label for="sn-behind">How many months behind are you? <span class="hint">A guess is fine</span></label><input type="number" id="sn-behind" name="months_behind" min="1" max="120" inputmode="numeric" required><span class="field-error"></span></div>
 <div id="priceBox" class="price-box" aria-live="polite" hidden></div>
 <div class="flow-nav"><a href="/book-a-call.html">I'd rather talk first</a><button type="button" class="btn" data-next>Continue</button></div>
 </fieldset>
@@ -60,7 +79,6 @@
 <div class="field"><label for="sn-phone">Phone <span class="hint">Optional</span></label><input type="tel" id="sn-phone" name="phone" autocomplete="tel"><span class="field-error"></span></div>
 </div>
 <div class="field-row">
-<div class="field"><label for="sn-industry">What do you do?</label><select id="sn-industry" name="industry" required><option value="">Select one</option><option>Real estate agent or broker</option><option>Property manager or investor</option><option>Contractor or trades</option><option>Something else</option></select><span class="field-error"></span></div>
 <div class="field"><label for="sn-qbo">Do you use QuickBooks Online?</label><select id="sn-qbo" name="quickbooks_online" required><option value="">Select one</option><option>Yes</option><option>No</option><option>Not sure</option></select><span class="field-error"></span></div>
 </div>
 <label class="consent"><input type="checkbox" name="agree_terms" value="Yes" required><span>I agree to the <a href="/terms.html" target="_blank" rel="noopener">terms</a> and <a href="/privacy.html" target="_blank" rel="noopener">privacy policy</a>.</span></label>
@@ -82,6 +100,6 @@
 <script src="/ui.js"></script>
 <script src="/v3.js"></script>
 <script src="/assets/js/main.js" defer></script>
-<script src="/start-now.js" defer></script>
+<script src="/start-now.js?v=finder1" defer></script>
 </body>
 </html>

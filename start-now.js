@@ -15,10 +15,33 @@
   function offer() { var o = form.querySelector('input[name="offer"]:checked'); return o ? o.value : ''; }
   function isCleanup() { return offer() === 'Catch-up / Cleanup'; }
 
+  /* Price finder. People rarely know their transaction count, so I estimate it from things they do know.
+     Each answer carries a number (data-n) near the top of its range. A month has about 4.33 weeks.
+     Agents: about 4 entries per closing (commission, split, fees, referral). Contractors: customer payments, plus weekly pay per worker.
+     Rentals: about 3 per unit (rent, repair, loan or bill). Everyone: purchases a week, plus 3 per account for fees and transfers. */
+  var known = false;
+  function kind() { var k = form.querySelector('input[name="industry"]:checked'); return k ? k.dataset.kind : ''; }
+  function num(id) { var o = $(id).selectedOptions[0]; return o && o.value ? +o.dataset.n : NaN; }
+  function estimate() {
+    var k = kind(), n = num('sn-buys') * 4.33 + num('sn-accts') * 3;
+    if (k === 'agent') n += num('sn-deals') * 4;
+    if (k === 'contractor') n += num('sn-paid') + num('sn-crew') * 4.33;
+    if (k === 'rental') n += num('sn-units') * 3;
+    if (k === 'other') n += num('sn-paid');
+    return k ? n : NaN;
+  }
+  function size() {
+    if (!kind()) return '';
+    if (known) return $('sn-tx').value;
+    var n = estimate();
+    return isNaN(n) ? '' : n <= 125 ? 'Up to 125' : n <= 200 ? '126 to 200' : 'More than 200';
+  }
+  function about() { return Math.max(10, Math.round(estimate() / 10) * 10); }
+
   /* What this person would pay. `link` is the payment key, or '' when I have to quote it by hand. */
   function quote() {
-    var plan = PLANS[$('sn-tx').value], months = parseInt($('sn-behind').value, 10);
-    if (!offer() || !$('sn-tx').value || (isCleanup() && !(months > 0))) return null;
+    var tx = size(), plan = PLANS[tx], months = parseInt($('sn-behind').value, 10);
+    if (!offer() || !tx || (isCleanup() && !(months > 0))) return null;
     if (!plan) return { link: '', head: 'I’ll confirm your price by email', text: 'I’ll take a quick look and send one flat price within one business day. You pay nothing until you say yes.' };
     if (!isCleanup()) return { link: plan[0], due: plan[1], head: money(plan[1]) + ' a month', text: 'Billed a month ahead. Cancel with 30 days’ notice.' };
     var low = Math.max(MIN, plan[1] * months), high = Math.max(MIN, plan[1] * months * 1.5);
@@ -31,10 +54,14 @@
     return /^https:\/\/(buy|book)\.stripe\.com\//.test(u) ? u : '';
   }
   function sync() {
-    $('behindField').hidden = !isCleanup();
+    var k = kind();
+    $('guess').hidden = !k || known;
+    $('known').hidden = !k || !known;
+    form.querySelectorAll('[data-for]').forEach(function (f) { f.hidden = f.dataset.for.split(' ').indexOf(k) < 0; });
+    $('behindField').hidden = !k || !isCleanup();
     var q = quote(), box = $('priceBox');
     box.hidden = !q;
-    box.innerHTML = q ? '<b class="big">' + q.head + '</b><p>' + q.text + '</p>' : '';
+    box.innerHTML = q ? '<b class="big">' + q.head + '</b><p>' + (known ? '' : 'Based on about ' + about() + ' transactions a month. If your statements show a different size, I’ll tell you before anything changes. ') + q.text + '</p>' : '';
   }
 
   function setError(field, msg) {
@@ -50,6 +77,7 @@
     var first = null, problem = '';
     say('');
     if (n === 1 && !offer()) problem = 'Pick whether you are behind or caught up.';
+    else if (n === 1 && !kind()) problem = 'Pick what you do.';
     steps[n - 1].querySelectorAll('input, select').forEach(function (f) {
       if (f.closest('[hidden]') || f.type === 'radio' || f.name === 'company_website') return;
       var v = String(f.value).trim(), msg = '';
@@ -85,6 +113,10 @@
     var d = {}, q = quote();
     new FormData(form).forEach(function (v, k) { if (k !== 'company_website') d[k] = v; });
     if (!isCleanup()) delete d.months_behind;
+    form.querySelectorAll('.flow-step[data-step="1"] select').forEach(function (f) {
+      for (var p = f.parentNode; p && p !== form; p = p.parentNode) if (p.hidden && !p.matches('.flow-step')) { delete d[f.name]; break; }
+    });
+    d.monthly_transactions = known ? size() : 'About ' + about() + ' (estimated from their answers)';
     d.price_shown = q.head;
     d.payment = payLink(q) ? 'Sent to Stripe for ' + money(q.due) + '. Check Stripe to see if they paid.' : 'NOT PAID. Email them a price or payment link.';
     d.reference = id;
@@ -116,6 +148,7 @@
     if (!t) return;
     if (t.hasAttribute('data-next') && validate(current)) show(current + 1);
     if (t.hasAttribute('data-back')) show(current - 1);
+    if (t.hasAttribute('data-known')) { known = !known; sync(); (known ? $('sn-tx') : $('sn-buys')).focus(); }
   });
   form.addEventListener('input', sync);
   form.addEventListener('change', sync);
@@ -138,5 +171,7 @@
   var want = new URLSearchParams(location.search).get('offer') || '';
   var pick = /clean|catch/i.test(want) ? 'Catch-up / Cleanup' : /month/i.test(want) ? 'Monthly Bookkeeping' : '';
   if (pick) form.querySelector('input[name="offer"][value="' + pick + '"]').checked = true;
+  var who = new URLSearchParams(location.search).get('type') || '', whoBox = /^(agent|contractor|rental|other)$/.test(who) && form.querySelector('input[data-kind="' + who + '"]');
+  if (whoBox) whoBox.checked = true;
   sync(); show(1);
 })();

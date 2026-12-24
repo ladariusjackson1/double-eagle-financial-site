@@ -352,3 +352,14 @@ header.site .solo-nav a{color:#0D1B2A}
 @media(max-width:620px){.kinds{grid-template-columns:1fr 1fr}}
 .cal-box{position:relative;min-height:720px}.cal-box iframe{display:block;width:100%;height:720px;border:0}
 .cal-wait{position:absolute;top:70px;left:0;right:0;text-align:center;color:var(--mut);pointer-events:none}.cal-wait p{margin:0 0 14px}.cal-wait .btn{pointer-events:auto}.cal-wait .btn[hidden]{display:none}.cal-wait[hidden]{display:none}
+/* Light / dark switch */
+.mode{background:none;border:1px solid currentColor;color:#0D1B2A;border-radius:999px;padding:7px 13px;font-size:13px;margin:0 0 0 auto}
+@media(min-width:760px){.mode{order:3;margin:0}.hbar .logo{margin-right:auto}}
+.mode:hover{background:#0D1B2A14}
+[data-theme=dark] header.site{background:#10161C;color:#F4EFE4;box-shadow:0 1px 0 #ffffff1f}
+[data-theme=dark] header.site .logo img{content:url(/assets/img/logo-eagle-gold.svg)}
+[data-theme=dark] header.site #siteNav a:not(.nav-cta),[data-theme=dark] header.site .solo-nav a,[data-theme=dark] .mode{color:#F4EFE4}
+[data-theme=dark] .mode:hover{background:#ffffff1f}[data-theme=dark] header.site .burger span{background:#F4EFE4}
+@media(max-width:759px){[data-theme=dark] header.site #siteNav{background:#10161C}[data-theme=dark] header.site #siteNav a:not(.nav-cta){border-bottom-color:#ffffff1f}}
+[data-theme=dark] .price-box{background:#241D0E;color:var(--ink)}[data-theme=dark] .link-btn{color:#D9B45A}[data-theme=dark] .field-error{color:#ff9a8f}
+[data-theme=dark]{--line:#3d4854}

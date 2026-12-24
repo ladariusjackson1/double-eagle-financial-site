@@ -363,3 +363,4 @@ header.site .solo-nav a{color:#0D1B2A}
 @media(max-width:759px){[data-theme=dark] header.site #siteNav{background:#10161C}[data-theme=dark] header.site #siteNav a:not(.nav-cta){border-bottom-color:#ffffff1f}}
 [data-theme=dark] .price-box{background:#241D0E;color:var(--ink)}[data-theme=dark] .link-btn{color:#D9B45A}[data-theme=dark] .field-error{color:#ff9a8f}
 [data-theme=dark]{--line:#3d4854}
+[data-theme=dark] .band-link{color:#fff}
